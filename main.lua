@@ -545,8 +545,7 @@ local _load_config = ya.sync(function(state, opts)
     if state.last.update_before_quit then
         ps.sub("key-quit", function(body)
             save_last_project()
-            ya.emit("quit", {})
-            return true
+            return body
         end)
     end
 
